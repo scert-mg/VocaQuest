@@ -1,0 +1,18 @@
+{
+  "name": "VocaQuest - YBM 고등 영어 단어 암기",
+  "short_name": "VocaQuest",
+  "description": "2022 개정 교육과정 고등 YBM 영어 교과서 및 사전 연동 단어 암기 학습 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#3B82F6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

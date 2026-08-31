@@ -1,0 +1,135 @@
+/* Modern Custom Styling & 3D Flashcard Animation */
+
+@keyframes pulse-subtle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes shake-wrong {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+@keyframes pop-correct {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes float-up {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s infinite ease-in-out;
+}
+
+.animate-shake {
+  animation: shake-wrong 0.4s ease-in-out;
+}
+
+.animate-pop {
+  animation: pop-correct 0.3s ease-out;
+}
+
+/* 3D Flashcard Flip Styling */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.card-flip-inner {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Glassmorphism & Custom Shadows */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass-card {
+  background: rgba(30, 41, 59, 0.85);
+}
+
+.custom-shadow {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+}
+
+.custom-shadow-hover {
+  transition: all 0.25s ease-in-out;
+}
+.custom-shadow-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -4px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Hide scrollbars for clean tab navigation */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+/* ========================================================================= */
+/* 깜빡이 / 블라인드 암기 가림 모드 (Blind Mask Styling) */
+/* ========================================================================= */
+.mask-blur {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+.mask-blur:hover,
+.mask-blur.is-revealed {
+  filter: blur(0px);
+  user-select: text;
+}
+
+/* Naver Dictionary Button Accent */
+.btn-naver-dict {
+  background-color: #03C75A;
+  color: #FFFFFF;
+  transition: all 0.2s ease;
+}
+.btn-naver-dict:hover {
+  background-color: #02B350;
+  box-shadow: 0 4px 12px rgba(3, 199, 90, 0.3);
+}
