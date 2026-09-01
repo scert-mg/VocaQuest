@@ -5,7 +5,8 @@ const STORAGE_KEYS = {
   WRONG_ANSWERS: 'vq_wrong_answers',
   LEARNING_LOGS: 'vq_learning_logs',
   SETTINGS: 'vq_settings',
-  STREAK: 'vq_streak'
+  STREAK: 'vq_streak',
+  RANDOM_STATE: 'vq_random_state'
 };
 
 class StorageService {
@@ -303,6 +304,19 @@ class StorageService {
 
   saveSettings(settings) {
     localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+  }
+
+  // --- 랜덤 100 단어 상태 저장/복원 ---
+  getRandomState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.RANDOM_STATE) || 'null');
+    } catch {
+      return null;
+    }
+  }
+
+  setRandomState(state) {
+    localStorage.setItem(STORAGE_KEYS.RANDOM_STATE, JSON.stringify(state));
   }
 }
 
